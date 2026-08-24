@@ -2,8 +2,7 @@
 
 namespace App\Features\AvailableStockCode\Http\Controller;
 
-use App\Features\AvailableStockCode\Exceptions\AvailableStockCodeException;
-use App\Features\AvailableStockCode\Services\AvailableStockCodeService;
+use App\Features\AvailableStockCode\Contracts\AvailableStockCodeContract;
 use App\Http\Controllers\Controller;
 use App\Support\Observability\PerformanceTracker;
 use Illuminate\Http\JsonResponse;
@@ -11,7 +10,7 @@ use Illuminate\Http\JsonResponse;
 final class AvailableStockCodeController extends Controller
 {
     public function __construct(
-        private readonly AvailableStockCodeService $service,
+        private readonly AvailableStockCodeContract $repository,
     ) {}
 
     public function __invoke(): JsonResponse
@@ -20,17 +19,13 @@ final class AvailableStockCodeController extends Controller
             return PerformanceTracker::measure(
                 'AvailableStockCodeController@__invoke',
                 fn (): JsonResponse => response()->json([
-                    'items' => $this->service->getStockCodes(),
+                    'items' => $this->repository->getStockCodes(),
                 ]),
             );
-        } catch (AvailableStockCodeException $exception) {
-            report($exception);
-
-            return $this->serverError($exception->getMessage());
         } catch (\Throwable $exception) {
             report($exception);
 
-            return $this->serverError('Terjadi kesalahan tak terduga.');
+            return $this->serverError('Failed to get available stock codes.');
         }
     }
 }

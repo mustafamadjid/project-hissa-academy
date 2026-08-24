@@ -39,5 +39,8 @@ it('returns 500 on service failure', function () {
 
     $this->getJson('/api/v1/market/stock-codes')
         ->assertInternalServerError()
-        ->assertJsonPath('success', false);
+        ->assertJson([
+            'success' => false,
+            'message' => 'Failed to get available stock codes.',
+        ]);
 });
