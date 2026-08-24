@@ -45,8 +45,11 @@ it('returns 500 JSON when repository fails', function () {
     });
 
     $this->getJson('/api/v1/tren-net-value/BBCA?start_date=2024-01-01&end_date=2024-01-31')
-        ->assertStatus(500)
-        ->assertJson(['message' => 'Failed to get net value per emiten']);
+        ->assertInternalServerError()
+        ->assertJson([
+            'success' => false,
+            'message' => 'Failed to get net value per emiten',
+        ]);
 });
 
 it('rejects missing, invalid, and unordered date queries', function () {
