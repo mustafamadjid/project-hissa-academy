@@ -1,4 +1,7 @@
-*.md
+AGENTS.md
+frontend-implementation-hissa.md
+rules.md
+design.md
 graphify-out/
 *.codex
 *.agents
